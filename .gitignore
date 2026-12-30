@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+node_modules/
+.angular/
+dist/
+.env
+.env.*
+*.csproj.user

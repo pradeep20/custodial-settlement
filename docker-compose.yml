@@ -1,0 +1,55 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: custody-postgres
+    environment:
+      POSTGRES_DB: custody_ledger
+      POSTGRES_USER: custody_user
+      POSTGRES_PASSWORD: custody_pass
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U custody_user -d custody_ledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: custody-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Custody.Api/Dockerfile
+    container_name: custody-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=custody_ledger;Username=custody_user;Password=custody_pass"
+      RabbitMq__Host: "rabbitmq"
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: src/custody-ui
+      dockerfile: Dockerfile
+    container_name: custody-ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
