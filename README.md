@@ -10,14 +10,16 @@
 A .NET 10 custodial asset-servicing platform for processing settlement instructions, reconciling custodian confirmations, maintaining multi-currency ledger balances, and streaming operational updates in real time. Built with PostgreSQL, RabbitMQ, MassTransit, EF Core, SignalR, and Angular 19.
 
 ## Architecture Highlights
-•	Double-Entry Custodial Ledger: Maintains paired ledger entries with multi-currency account balances and deterministic account locking.
-•	PostgreSQL Transaction Control: Uses pessimistic row locking and transactional database operations to prevent concurrent balance updates and deadlocks.
-•	ISO 20022-Style Message Processing: Consumes settlement instructions and custodian confirmations through RabbitMQ and MassTransit.
-•	Transactional Messaging: Uses EF Core transactional outbox and inbox patterns to improve delivery reliability and duplicate protection.
-•	Real-Time Operations: Broadcasts settlement and ledger updates through SignalR to Angular-based monitoring clients.
-•	Settlement Break Detection: Identifies amount mismatches and missing custodian confirmations for reconciliation and manual resolution.
-•	Simulator and Reconciliation Workflows: Supports clean matches, penny discrepancies, duplicate events, and manual break resolution for testing operational scenarios.
-•	Containerized Services: Runs PostgreSQL, RabbitMQ, and the API through Docker-based infrastructure.
+
+* **Double-Entry Custodial Ledger:** Maintains paired ledger entries with multi-currency account balances and deterministic account locking.
+* **PostgreSQL Transaction Control:** Uses pessimistic row locking and transactional database operations to prevent concurrent balance updates and deadlocks.
+* **ISO 20022-Style Message Processing:** Consumes settlement instructions and custodian confirmations through RabbitMQ and MassTransit.
+* **Transactional Messaging:** Uses EF Core transactional outbox and inbox patterns to improve delivery reliability and duplicate protection.
+* **Real-Time Operations:** Broadcasts settlement and ledger updates through SignalR to Angular-based monitoring clients.
+* **Settlement Break Detection:** Identifies amount mismatches and missing custodian confirmations for reconciliation and manual resolution.
+* **Simulator and Reconciliation Workflows:** Supports clean matches, penny discrepancies, duplicate events, and manual break resolution for testing operational scenarios.
+* **Containerized Services:** Runs PostgreSQL, RabbitMQ, and the API through Docker-based infrastructure.
+
 
 ## Repository Structure
 ```text
