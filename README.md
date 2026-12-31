@@ -1,4 +1,4 @@
-# Multi-Currency Custodial Settlement & Corporate Action Reconciliation Engine
+# Multi-Currency Custodial Settlement & Reconciliation Engine
 
 ![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -7,14 +7,17 @@
 ![Angular 19](https://img.shields.io/badge/Angular-19-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-An institutional asset-servicing & post-trade reconciliation platform built with **.NET 10**, **PostgreSQL 16**, **RabbitMQ (MassTransit)**, **SignalR**, and **Angular 19**.
+A .NET 10 custodial asset-servicing platform for processing settlement instructions, reconciling custodian confirmations, maintaining multi-currency ledger balances, and streaming operational updates in real time. Built with PostgreSQL, RabbitMQ, MassTransit, EF Core, SignalR, and Angular 19.
 
 ## Architecture Highlights
-- **Immutable Double-Entry Ledger:** Append-only journal entries (`numeric(19,4)`) with deterministic account ID ordering and PostgreSQL pessimistic row locking (`FOR UPDATE`) to eliminate lost updates and deadlocks.
-- **ISO 20022 / SWIFT Ingestion & Idempotency:** MassTransit + RabbitMQ consumers processing `sese.023` settlement instructions and `camt.053` external custodian statements with EF Core Transactional Outbox and Inbox deduplication.
-- **Real-Time SignalR Event Streaming:** Push-based notifications (`SettlementUpdated`, `LedgerBalancesUpdated`) broadcast immediately from the ledger service to the Angular 19 Operations Workbench—eliminating HTTP polling.
-- **Corporate Action Engine:** Penny-exact pro-rata dividend entitlement calculation using the Largest Remainder Method across multi-currency custodial holdings.
-- **Chaos & Failure Simulator:** Built-in fault injection endpoint to test duplicate message delivery, out-of-order confirmations, and deliberate penny breaks.
+•	Double-Entry Custodial Ledger: Maintains paired ledger entries with multi-currency account balances and deterministic account locking.
+•	PostgreSQL Transaction Control: Uses pessimistic row locking and transactional database operations to prevent concurrent balance updates and deadlocks.
+•	ISO 20022-Style Message Processing: Consumes settlement instructions and custodian confirmations through RabbitMQ and MassTransit.
+•	Transactional Messaging: Uses EF Core transactional outbox and inbox patterns to improve delivery reliability and duplicate protection.
+•	Real-Time Operations: Broadcasts settlement and ledger updates through SignalR to Angular-based monitoring clients.
+•	Settlement Break Detection: Identifies amount mismatches and missing custodian confirmations for reconciliation and manual resolution.
+•	Simulator and Reconciliation Workflows: Supports clean matches, penny discrepancies, duplicate events, and manual break resolution for testing operational scenarios.
+•	Containerized Services: Runs PostgreSQL, RabbitMQ, and the API through Docker-based infrastructure.
 
 ## Repository Structure
 ```text
